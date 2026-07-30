@@ -9,7 +9,6 @@ let totalMes = document.querySelector("#totalMes");
 const totalCategoria = document.querySelector("#totalCategoria");
 const listaGastosIndividuales = document.querySelector("#listaGastosIndividuales");
 const descripcion = document.querySelector("#descripcion")
-let totalGasto = 0;
 let totalMonto = 0;
 
 const valoresVacios = () => {
@@ -31,15 +30,6 @@ const evaluarValores = () => {
         return;
     }
     
-    if(isNaN(monto.value)){
-        alert("El monto es una letra")
-        return;
-    }
-    
-    if(Number(monto.value) < 0){
-        alert("El monto debe ser mayor a 0")
-        return;
-    }
 }
 
 agregarGastos.addEventListener("click", () => {
@@ -47,16 +37,14 @@ agregarGastos.addEventListener("click", () => {
     valoresVacios()
     evaluarValores()
 
-    totalGasto = totalGasto + Number(gasto.value)
-    totalHoy.textContent = totalGasto
+    totalMonto = totalMonto + Number(gasto.value)
     
-
-    totalMonto = totalMonto + Number(monto.value)
-    totalMes.textContent = totalMonto
-    totalCategoria.textContent += ` ${formularioEleccion.value}`
+    totalHoy.textContent = `Gasto: ${totalGasto}`
+    totalMes.textContent = `Total monto: ${monto.value}`
+    totalCategoria.textContent += `Categoria: ${formularioEleccion.value}`
 
     const nuevoGasto = {
-        descripcion: descripcion.value,
+        descripcion: gasto.value,
         monto: Number(monto.value),
         categoria: formularioEleccion.value,
         fecha: `${new Date().getDate()}/${new Date().getMonth()}/${new Date().getFullYear()}`
@@ -76,9 +64,12 @@ agregarGastosLista.addEventListener("click", () => {
 
     listaGastosIndividuales.innerHTML += `
         <br><br>
-        ${gastos[0].descripcion}
-        ${gastos[0].monto}
-        ${gastos[0].categoria}
-        ${gastos[0].fecha}
+        <ul>
+            <li>Gasto #1</li>
+            <li>${gastos[0].descripcion}</li>
+            <li>${gastos[0].monto}</li>
+            <li>${gastos[0].categoria}</li>
+            <li>${gastos[0].fecha}</li>
+        </ul>
     `
 })

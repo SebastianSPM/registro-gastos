@@ -9,7 +9,7 @@
 <body>
     <div class="contenedor">
         <label for="gasto">Gasto:</label>
-        <input type="number" id="gasto" placeholder="Ingresa el gasto">
+        <input type="text" id="gasto" placeholder="Ingresa el gasto">
     
         <label for="monto">Monto:</label>
         <input type="number" id="monto" placeholder="Ingresa el monto">
@@ -30,9 +30,6 @@
             <option value="Otros">Otros</option>
         </select>
     
-        <label for="texto">Agregar descripción</label>
-        <textarea name="texto" id="descripcion" placeholder="Escribe una descripción"></textarea>
-    
         <button id="agregarGastos">Agregar gasto</button>
         <button id="agregarGastosLista">Agregar a la lista</button>
         
@@ -41,7 +38,20 @@
             <div id="totalMes"></div>
             <div id="totalCategoria"></div>
         </div>
-        <div class="listaGastos" id="listaGastosIndividuales">Sin gastos</div>
+        <div class="listaGastos" id="listaGastosIndividuales">
+            <ul class="tarjeta">
+                <li class="tituloLista">Gasto #1</li>
+                <li class="descripcionLista">Este es el resumen de 1 día</li>
+                <li>
+                    <textarea class="" disabled>
+                        - comida: 12
+                        - transporte: 44
+                        - Servicios: 45
+                    </textarea>
+                </li>
+                <li>07/30/2006</li>
+            </ul>
+        </div>
     </div>
 
     <script src="./script.js"></script>
