@@ -3,10 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Document</title>
+    <link rel="stylesheet" href="/estilos.css">
+    <title>Gastos</title>
 </head>
 <body>
+    <div class="contenedor">
+        <label for="gasto">Gasto:</label>
+        <input type="number" id="gasto" placeholder="Ingresa el gasto">
     
+        <label for="monto">Monto:</label>
+        <input type="number" id="monto" placeholder="Ingresa el monto">
+    
+        <label for="formularioEleccion">Categoria</label>
+    
+        <select id="formularioEleccion">
+            <option value="">Selecciona una categoria</option>
+            <option disabled>─────────────────────────</option>
+            <option value="Comida">Comida</option>
+            <option disabled>─────────────────────────</option>
+            <option value="Transporte">Transporte</option>
+            <option disabled>─────────────────────────</option>
+            <option value="Entrenamiento">Entrenamiento</option>
+            <option disabled>─────────────────────────</option>
+            <option value="Servicios">Servicios</option>
+            <option disabled>─────────────────────────</option>
+            <option value="Otros">Otros</option>
+        </select>
+    
+        <label for="texto">Agregar descripción</label>
+        <textarea name="texto" id="descripcion" placeholder="Escribe una descripción"></textarea>
+    
+        <button id="agregarGastos">Agregar gasto</button>
+        <button id="agregarGastosLista">Agregar a la lista</button>
+        
+        <div>
+            <div id="totalHoy"></div>
+            <div id="totalMes"></div>
+            <div id="totalCategoria"></div>
+        </div>
+        <div class="listaGastos" id="listaGastosIndividuales">Sin gastos</div>
+    </div>
+
+    <script src="./script.js"></script>
 </body>
 </html>
